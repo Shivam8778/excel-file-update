@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+</head>
+
+
+<body>
+    <input type="file"  name="fileheading"/>
+    <button type="button">sumbit</button>
+
+    <br/><br/>
+    <table border="2">
+        <tr>
+            <th>Name</th>
+            <th>Roll</th>
+            <th>Email</th>
+        </tr>
+        <tr>
+            <td>Shivam</td>
+            <td>18</td>
+            <td>Shivamsuha28@gmail.com</td>
+        </tr>
+    </table>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.17.5/dist/xlsx.full.min.js"></script>
+   <script>
+const button=document.getElementsByTagName('button');
+button[0].addEventListener('click',function(){
+    
+try {
+    var file_input=document.getElementsByTagName('input'); 
+    var files=file_input[0].files;
+    if(files.length==0){
+    alert("please check");
+    }else{
+    var read=new FileReader();
+    read.onload=function(e){
+        const data=new Uint8Array(e.target.result);
+ var file_date=XLSX.read(data,{type:'array'});
+ const sheetname=file_date.SheetNames[0];
+ const sheet=file_date.Sheets[sheetname];
+ const jsondata=XLSX.utils.sheet_to_json(sheet);
+ console.log(JSON.stringify(jsondata));
+document.write(JSON.stringify(jsondata));
+
+
+
+
+    }
+    read.readAsArrayBuffer(files[0]);
+    
+
+    }
+  
+
+
+} catch (error) {
+    console.log(error);
+}
+
+})
+
+
+    </script>
+</body>
+</html>
